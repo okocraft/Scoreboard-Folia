@@ -1,7 +1,7 @@
 [versions]
 
-paper = "26.3.build.263-stable"
-folia = "26.3.build.28-stable"
+paper = "26.3.build.265-stable"
+folia = "26.3.build.29-stable"
 
 [libraries]
 
