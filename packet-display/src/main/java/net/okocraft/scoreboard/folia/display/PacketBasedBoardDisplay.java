@@ -46,7 +46,7 @@ public class PacketBasedBoardDisplay implements BoardDisplay {
         // ClientboundSetObjectivePacket(RegistryFriendlyByteBuf)
         buf.writeUtf(OBJECTIVE_NAME); // objective name
         buf.writeByte(ClientboundSetObjectivePacket.METHOD_REMOVE); // method
-        
+
         HIDE_PACKET = ClientboundSetObjectivePacket.STREAM_CODEC.decode(buf);
     }
 
