@@ -1,7 +1,7 @@
 pluginManagement {
     repositories {
+        mavenCentral()
         gradlePluginPortal()
-        maven("https://repo.papermc.io/repository/maven-public/")
     }
 }
 
@@ -13,7 +13,7 @@ sequenceOf(
     "packet-display",
     "placeholders"
 ).forEach {
-    val prefix =rootProject.name.lowercase(java.util.Locale.ENGLISH)
+    val prefix = rootProject.name.lowercase(java.util.Locale.ENGLISH)
     include("$prefix-$it")
     project(":$prefix-$it").projectDir = file(it)
 }
