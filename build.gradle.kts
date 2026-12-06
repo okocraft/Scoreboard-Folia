@@ -1,40 +1,29 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.bundler)
-    alias(libs.plugins.run.paper)
+    alias(libs.plugins.paperPlugin)
+    // Applied in the modules: loaded here once, so that the modules share the plugin classes (and Spotless' build service)
+    alias(libs.plugins.jcommon) apply false
+    alias(libs.plugins.paperweight.userdev) apply false
 }
 
-val mcVersion = libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")
-val fullVersion = "${version}-mc${mcVersion}"
-
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-}
-
-allprojects {
-    dependencies {
-        implementation(files(rootDir.resolve("libs/Scoreboard-5.0.jar")))
-    }
-}
+// The version of the jar and of paper-plugin.yml carries the Minecraft version it is built for.
+version = "${version}-mc${libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")}"
 
 repositories {
-    maven {
-        url = uri("https://repo.papermc.io/repository/maven-public/")
-    }
+    mavenCentral()
+}
+
+paperPlugin {
+    paper(libs.paper.api)
+    paperDescriptor()
+    jarName = "Scoreboard-${project.version}"
 }
 
 dependencies {
-    compileOnly(libs.paper.api)
+    implementation(files(rootDir.resolve("libs/Scoreboard-5.0.jar")))
     implementation(projects.scoreboardFoliaPacketDisplay)
     implementation(projects.scoreboardFoliaPlaceholders)
 }
 
-bundler {
-    replacePluginVersionForPaper(fullVersion, mcVersion)
-    copyToRootBuildDirectory("Scoreboard-${fullVersion}.jar")
-}
-
 runPaper.folia.registerTask {
-    minecraftVersion(mcVersion)
+    minecraftVersion(paperPlugin.minecraftVersion.get())
 }
