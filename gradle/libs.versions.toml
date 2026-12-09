@@ -3,7 +3,7 @@
 paper = "26.3.build.273-stable"
 folia = "26.3.build.30-stable"
 
-gradle-plugins = "2.0.0-beta.2"
+gradle-plugins = "2.0.0-beta.3"
 
 [libraries]
 
