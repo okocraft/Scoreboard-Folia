@@ -1,7 +1,7 @@
 [versions]
 
-paper = "26.3.build.273-stable"
-folia = "26.3.build.30-stable"
+paper = "26.3.build.277-stable"
+folia = "26.3.build.31-stable"
 
 gradle-plugins = "2.0.0-beta.3"
 
