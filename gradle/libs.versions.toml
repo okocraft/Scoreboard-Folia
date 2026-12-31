@@ -1,6 +1,6 @@
 [versions]
 
-paper = "26.4.1.build.90-beta"
+paper = "26.4.1.build.93-beta"
 folia = "26.3.build.31-stable"
 
 gradle-plugins = "2.0.0-beta.3"
